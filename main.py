@@ -10,6 +10,7 @@ from pages.aide import Aide
 from pages.circulaire import Circulaire
 from pages.graphique import Graphique
 from pages.barres import Barres
+from pages.graph_3D import graphe_3D
 
 class MainApplication(ctk.CTk):
     def __init__(self):
@@ -32,6 +33,7 @@ class MainApplication(ctk.CTk):
         self.page_graphiques = Graphique(self, self.handler, fg_color="white")
         self.page_pie = Circulaire(self, self.handler, fg_color="white")
         self.page_barres = Barres(self, self.handler, fg_color="white")
+        self.page_3D = graphe_3D(self, self.handler, fg_color="white")
 
         #Placer pages
         self.page_accueil.grid(row=0, column=0, sticky="nsew")
@@ -39,6 +41,7 @@ class MainApplication(ctk.CTk):
         self.page_aide.grid(row=0, column=0, sticky="nsew")
         self.page_pie.grid(row=0, column=0, sticky="nsew")
         self.page_barres.grid(row=0, column=0, sticky="nsew")
+        self.page_3D.grid(row=0, column=0, sticky="nsew")
 
         self.page_actuelle = self.page_accueil
 
@@ -167,7 +170,8 @@ class MainApplication(ctk.CTk):
             self.page_graphiques,
             self.page_aide,
             self.page_pie,
-            self.page_barres
+            self.page_barres,
+            self.page_3D
         )
 
         # Masquer les pages inactives
@@ -214,12 +218,17 @@ class MainApplication(ctk.CTk):
                 self.page_barres.selection_type.get(),
                 self.page_barres.texte_stats
             )
+        elif self.page_actuelle == self.page_3D:
+            self.page_3D.graph_3D.update_3D_graph(
+                self.page_3D.selection_annees.get(),0
+            )
                 
     def charger_et_actualiser(self):
         if self.handler.charger_csv():
             self.page_graphiques.graph.update_graph(self.page_graphiques.selection.get(), self.page_graphiques.texte_stats)
             self.page_pie.pie_graph.update_pie(self.page_pie.selection_annees.get(), self.page_pie.texte_stats)
             self.page_barres.barres_graphe.update_bar(self.page_barres.selection_annees_bar.get(),self.page_barres.selection_type.get(),self.page_barres.texte_stats)
+            self.page_3D.graph_3D.update_3D_graph(self.page_3D.selection_annees.get(),0)
 
         # Actualiser un autre fois pour assurer que les données viennent de la page courante.
         self.actualiser_page_active()
@@ -254,6 +263,9 @@ class MainApplication(ctk.CTk):
 
         # Graphique à barres
         graphiques_menu.add_command(label="Graphique à barres", command=lambda: self.afficher_page(self.page_barres))
+
+        # Graphique 3D
+        graphiques_menu.add_command(label="Graphique à barres", command=lambda: self.afficher_page(self.page_3D))
 
         
 if __name__ == "__main__":
