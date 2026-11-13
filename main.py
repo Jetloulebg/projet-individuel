@@ -219,16 +219,14 @@ class MainApplication(ctk.CTk):
                 self.page_barres.texte_stats
             )
         elif self.page_actuelle == self.page_3D:
-            self.page_3D.graph_3D.update_3D_graph(
-                self.page_3D.selection_annees.get(),0
-            )
+            self.page_3D.actualiser_page()
                 
     def charger_et_actualiser(self):
         if self.handler.charger_csv():
             self.page_graphiques.graph.update_graph(self.page_graphiques.selection.get(), self.page_graphiques.texte_stats)
             self.page_pie.pie_graph.update_pie(self.page_pie.selection_annees.get(), self.page_pie.texte_stats)
             self.page_barres.barres_graphe.update_bar(self.page_barres.selection_annees_bar.get(),self.page_barres.selection_type.get(),self.page_barres.texte_stats)
-            self.page_3D.graph_3D.update_3D_graph(self.page_3D.selection_annees.get(),0)
+            self.page_3D.actualiser_page()
 
         # Actualiser un autre fois pour assurer que les données viennent de la page courante.
         self.actualiser_page_active()
@@ -265,7 +263,7 @@ class MainApplication(ctk.CTk):
         graphiques_menu.add_command(label="Graphique à barres", command=lambda: self.afficher_page(self.page_barres))
 
         # Graphique 3D
-        graphiques_menu.add_command(label="Graphique à barres", command=lambda: self.afficher_page(self.page_3D))
+        graphiques_menu.add_command(label="Graphique 3D", command=lambda: self.afficher_page(self.page_3D))
 
         
 if __name__ == "__main__":

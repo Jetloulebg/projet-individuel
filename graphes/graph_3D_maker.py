@@ -53,7 +53,7 @@ class graph_3D_maker(ctk.CTkFrame):
         latitudemax = df_annee["LOC_LAT"].max()
         longitudemin = df_annee["LOC_LONG"].min()
         longitudemax = df_annee["LOC_LONG"].max()
-        pas = 100
+        pas = 20
         longeurlatitude = latitudemax-latitudemin
         longueurlongitude = longitudemax-longitudemin
         paslatitude = (latitudemax-latitudemin)/pas
