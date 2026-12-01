@@ -99,10 +99,11 @@ class MainApplication(ctk.CTk):
         #Liste de tuples avec le contenu des boutons
         pages = [("Évolution annuelle", "Visualiser l'évolution des collisions au fil des années.", self.page_graphiques),
         ("Graphique circulaire", "Analyser la répartition des collisions selon leur gravité.", self.page_pie),
-        ("Graphique à barres", "Comparer différentes catégories de collisions.", self.page_barres)]
+        ("Graphique à barres", "Comparer différentes catégories de collisions.", self.page_barres),
+        ("Graphique 3D", "Analyser les collisons en 3 dimension", self.page_3D)]
 
         #Mettre les icones des 3 gros boutons dans une variable
-        icones = ["icone_evolution.png", "icone_circulaire.png", "icone_barres.png"]
+        icones = ["icone_evolution.png", "icone_circulaire.png", "icone_barres.png","icone_3Dcube.png"]
 
         #Pour garder les icones en mémoire
         self.icones_accueil = []
@@ -247,6 +248,7 @@ class MainApplication(ctk.CTk):
         menu.add_cascade(label="Fichier", menu=file_menu)
         file_menu.add_command(label="Sauvegarder Données", command=self.handler.sauvegarder_donnees)
         file_menu.add_command(label="Sauvegarder Graphique", command=self.handler.sauvegarder_graphique)
+        file_menu.add_command(label="Sauvegarder évaluation", command=lambda: self.handler.sauvegarder_evaluation(self.page_3D.get_evaluation()))
         file_menu.add_command(label="Charger", command=self.charger_et_actualiser)
 
         #Menu graphiques

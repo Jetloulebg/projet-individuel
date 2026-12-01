@@ -11,6 +11,7 @@ class DataHandler():
     def __init__(self):
         self.df = pd.DataFrame() # DataFrame initialement vide.
         self.df_resultats = pd.DataFrame() # Dataframe pour l'exportation des données
+        self.evaluation = pd.DataFrame()#DataFrame pour l'exportation des évaluations
         self.graph_resultat = None # Graphique pour l'exportation des données
 
     def charger_csv(self):
@@ -61,12 +62,16 @@ class DataHandler():
             messagebox.showerror("Erreur de chargement",str(erreur))
             return False
 
-    def sauvegarder_fichier(self, file_type):
+    def sauvegarder_fichier(self, file_type,est_evaluation= False):
         """Sauvegarder des fichiers."""
 
-        if file_type == "csv" and self.df_resultats.empty:
-            messagebox.showwarning("Alerte", "Aucune donnée à exporter.")
-            return
+        if file_type == "csv":
+            if self.df_resultats.empty and not est_evaluation:
+                messagebox.showwarning("Alerte", "Aucune donnée à exporter.")
+                return
+            elif self.evaluation.empty and est_evaluation:
+                messagebox.showwarning("Alerte", "Aucune évaluation à exporter.")
+                return
 
         if file_type == "png" and self.graph_resultat is None:
             messagebox.showwarning("Alerte", "Aucun graphique à exporter.")
@@ -91,12 +96,12 @@ class DataHandler():
         # Retourner le chemin du fichier.
         return chemin
 
-    def sauvegarder_avec_gestion_erreur(self, save_function, file_type, message):
+    def sauvegarder_avec_gestion_erreur(self, save_function, file_type, message,est_evaluation=False):
         """Sauvegarder des fichiers avec la gestion des erreurs."""
         # Gestion d'erreurs.
         try:
             # Acquerir le chemin par la fonction "sauvegarder_fichier"
-            path = self.sauvegarder_fichier(file_type)
+            path = self.sauvegarder_fichier(file_type,est_evaluation = est_evaluation)
 
             # Si le programme a été arreté, retourner rien.
             if not path:
@@ -122,6 +127,12 @@ class DataHandler():
 
         # Sauvegarder un image du graphique en ficher png.
         self.sauvegarder_avec_gestion_erreur(lambda path: self.graph_resultat.savefig(path), "png", "Graphique enregistrée!")
+
+    def sauvegarder_evaluation(self, evaluation):
+        #Sauvegarder les évaluations qui on été fait.
+
+        self.evaluation = pd.DataFrame(evaluation,columns=["évaluation","valeur de la normalisation","longitude","latitude","mois","année"])
+        self.sauvegarder_avec_gestion_erreur(lambda path: self.evaluation.to_csv(path, index= False), "csv", "Données enregistrées!",est_evaluation = True)
 
     def resource_path(self, relative_path):
         try:
